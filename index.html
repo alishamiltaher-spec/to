@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>أكاديمية أبو يوسف</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#07070e;--c1:#0e0e1a;--c2:#141421;--c3:#1a1a2a;
+  --br:#1e1e30;--text:#dcdcf0;--muted:#5a5a7a;--white:#f0f0ff;
+  /* Economics — emerald green */
+  --ec:#10b981;--ec2:#34d399;--ecbg:rgba(16,185,129,.08);--ecbr:rgba(16,185,129,.2);
+  /* Politics — royal gold */
+  --po:#d97706;--po2:#f59e0b;--pobg:rgba(217,119,6,.08);--pobr:rgba(217,119,6,.2);
+  /* Computer — electric blue */
+  --co:#3b82f6;--co2:#60a5fa;--cobg:rgba(59,130,246,.08);--cobr:rgba(59,130,246,.2);
+  --nav:66px;
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;min-height:100vh;overflow-x:hidden}
+/* ── SCREENS ── */
+.sc{display:none;min-height:100vh;padding-bottom:calc(var(--nav)+20px)}
+.sc.on{display:block}
+/* ── NAV ── */
+.nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav);background:rgba(10,10,18,.95);border-top:1px solid var(--br);display:flex;align-items:center;justify-content:space-around;z-index:200;backdrop-filter:blur(20px)}
+.nv{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 10px;border:none;background:transparent;cursor:pointer;min-width:68px;border-radius:12px;transition:background .15s}
+.nv:active{background:rgba(255,255,255,.04)}
+.ni{font-size:22px;transition:transform .2s}
+.nl{font-size:10px;color:var(--muted);font-family:'Tajawal',sans-serif;font-weight:700;letter-spacing:.3px}
+.nv.on .nl{color:var(--white)}
+.nv.on .ni{transform:scale(1.1)}
+.nv.ec.on .nl{color:var(--ec)}
+.nv.po.on .nl{color:var(--po)}
+.nv.co.on .nl{color:var(--co)}
+
+/* ════════ HOME ════════ */
+.home-wrap{padding:0 0 16px}
+.home-hero{
+  padding:56px 20px 32px;text-align:center;
+  background:linear-gradient(180deg,rgba(14,14,26,1) 0%,rgba(7,7,14,0) 100%);
+  position:relative;overflow:hidden;
+}
+.home-hero::before{
+  content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,.06) 0%,rgba(16,185,129,.04) 40%,transparent 70%);
+  pointer-events:none;
+}
+.home-logo{font-family:'Amiri',serif;font-size:34px;color:var(--white);margin-bottom:6px;line-height:1.3}
+.home-logo span{background:linear-gradient(135deg,var(--ec),var(--co));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.home-tagline{font-size:13px;color:var(--muted);margin-bottom:32px}
+/* 3 big cards on home */
+.home-subjects{display:flex;flex-direction:column;gap:14px;padding:0 14px}
+.subj-card{
+  border-radius:24px;overflow:hidden;cursor:pointer;
+  border:1px solid var(--br);
+  transition:transform .18s,box-shadow .18s;
+  position:relative;
+}
+.subj-card:active{transform:scale(.98)}
+.subj-card-inner{padding:28px 22px;display:flex;gap:18px;align-items:center;position:relative;z-index:1}
+.subj-card-bg{position:absolute;inset:0;opacity:.05;background-size:cover}
+.subj-icon-wrap{
+  width:68px;height:68px;border-radius:20px;
+  display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0;
+  border:1px solid;
+}
+.subj-info{flex:1}
+.subj-title{font-size:22px;font-weight:900;color:var(--white);margin-bottom:4px}
+.subj-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.subj-pills{display:flex;flex-wrap:wrap;gap:6px}
+.spill{font-size:11px;padding:3px 10px;border-radius:100px;font-weight:700}
+.subj-arrow{font-size:20px;color:var(--muted);flex-shrink:0}
+
+.ec-card{background:linear-gradient(135deg,#0a1a12,#0e1e18)}
+.ec-card .subj-icon-wrap{background:var(--ecbg);border-color:var(--ecbr)}
+.ec-card .spill{background:var(--ecbg);border:1px solid var(--ecbr);color:var(--ec)}
+.ec-card .subj-arrow{color:var(--ec)}
+
+.po-card{background:linear-gradient(135deg,#1a1000,#1e1500)}
+.po-card .subj-icon-wrap{background:var(--pobg);border-color:var(--pobr)}
+.po-card .spill{background:var(--pobg);border:1px solid var(--pobr);color:var(--po)}
+.po-card .subj-arrow{color:var(--po)}
+
+.co-card{background:linear-gradient(135deg,#040e1a,#081220)}
+.co-card .subj-icon-wrap{background:var(--cobg);border-color:var(--cobr)}
+.co-card .spill{background:var(--cobg);border:1px solid var(--cobr);color:var(--co)}
+.co-card .subj-arrow{color:var(--co)}
+
+/* ════════ SUBJECT SCREEN ════════ */
+.subj-header{position:relative;overflow:hidden;padding:52px 18px 24px}
+.subj-header-bg{position:absolute;inset:0;opacity:.06}
+.sh-num{font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:6px}
+.sh-title{font-size:26px;font-weight:900;color:var(--white);margin-bottom:4px}
+.sh-sub{font-size:13px;color:var(--muted)}
+.back-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.bk{width:40px;height:40px;border-radius:12px;border:1px solid var(--br);background:var(--c1);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bk:active{transform:scale(.92)}
+
+/* chapters grid */
+.chaps{display:flex;flex-direction:column;gap:10px;padding:0 14px}
+.chap{
+  background:var(--c1);border:1px solid var(--br);border-radius:18px;
+  padding:18px 18px;cursor:pointer;
+  display:flex;align-items:center;gap:14px;
+  transition:all .18s;position:relative;overflow:hidden;
+}
+.chap::after{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;border-radius:0 18px 18px 0;opacity:0;transition:opacity .2s}
+.chap:active{transform:scale(.98)}
+.chap:active::after{opacity:1}
+.chap-num{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid}
+.chap-info{flex:1}
+.chap-title{font-size:15px;font-weight:800;color:var(--white);margin-bottom:2px}
+.chap-sub{font-size:12px;color:var(--muted)}
+.chap-arr{font-size:14px;color:var(--muted)}
+
+/* economics styling */
+.ec .chap-num{background:var(--ecbg);border-color:var(--ecbr);color:var(--ec)}
+.ec .chap::after{background:var(--ec)}
+/* politics */
+.po .chap-num{background:var(--pobg);border-color:var(--pobr);color:var(--po)}
+.po .chap::after{background:var(--po)}
+/* computer */
+.co .chap-num{background:var(--cobg);border-color:var(--cobr);color:var(--co)}
+.co .chap::after{background:var(--co)}
+
+/* ════════ CHAPTER DETAIL ════════ */
+.det-header{padding:52px 18px 0;display:flex;align-items:flex-start;gap:12px}
+.det-bk{width:40px;height:40px;border-radius:12px;border:1px solid var(--br);background:var(--c1);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.det-bk:active{transform:scale(.92)}
+.det-h-info{}
+.det-label{font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:4px}
+.det-title{font-size:20px;font-weight:900;color:var(--white)}
+
+/* SVG illustration */
+.illus{margin:18px 14px 0;border-radius:20px;overflow:hidden;border:1px solid var(--br)}
+.illus svg{display:block;width:100%;max-height:180px}
+
+/* content */
+.det-content{padding:14px 14px;display:flex;flex-direction:column;gap:11px}
+.blk{background:var(--c1);border:1px solid var(--br);border-radius:16px;padding:18px;animation:up .3s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.blk:nth-child(1){animation-delay:.02s}.blk:nth-child(2){animation-delay:.06s}.blk:nth-child(3){animation-delay:.10s}.blk:nth-child(4){animation-delay:.14s}.blk:nth-child(5){animation-delay:.18s}.blk:nth-child(6){animation-delay:.22s}.blk:nth-child(7){animation-delay:.26s}.blk:nth-child(8){animation-delay:.30s}
+.blk-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.blk-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.blk-title{font-size:14px;font-weight:800;color:var(--white)}
+.blk-text{font-size:13.5px;line-height:1.85;color:#b0b0cc}
+.blk-text strong{color:var(--white)}
+
+/* list */
+.row-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.rl{display:flex;gap:10px;align-items:flex-start}
+.rn{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:2px}
+.rt{font-size:13.5px;line-height:1.8;color:#b0b0cc;flex:1}
+.rt strong{color:var(--white)}
+
+/* pills */
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.pl{border-radius:100px;padding:5px 13px;font-size:12px;font-weight:700;border:1px solid}
+
+/* compare table */
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.tbl th{padding:9px 12px;text-align:right;font-weight:800;border-bottom:1px solid var(--br)}
+.tbl td{padding:9px 12px;color:#b0b0cc;border-top:1px solid rgba(255,255,255,.04)}
+.tbl tr:last-child td{border-bottom:none}
+
+/* tip/warn */
+.tip{border-radius:12px;padding:13px 14px;font-size:13px;line-height:1.7;margin-top:8px;border:1px solid}
+.tip strong{display:block;margin-bottom:3px;font-size:13px}
+
+/* flow diagram (horizontal) */
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.flow-step{background:var(--c2);border:1px solid var(--br);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;text-align:center;flex:1;min-width:60px}
+.flow-arr{font-size:14px;color:var(--muted);flex-shrink:0}
+
+/* glossary grid */
+.glos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gitem{background:var(--c2);border:1px solid var(--br);border-radius:10px;padding:10px 12px}
+.gt{font-size:12px;font-weight:800;color:var(--white);margin-bottom:2px}
+.gd{font-size:11px;color:var(--muted);line-height:1.5}
+
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--br)}
+</style>
+</head>
+<body>
+
+<!-- ░░░ HOME ░░░ -->
+<div id="sc-home" class="sc on">
+  <div class="home-wrap">
+    <div class="home-hero">
+      <div class="home-logo">أكاديمية <span>أبو يوسف</span></div>
+      <div class="home-tagline">اختر موضوعاً واغصّ في أعماقه</div>
+    </div>
+    <div class="home-subjects">
+
+      <div class="subj-card ec-card" onclick="open_subj('ec')">
+        <div class="subj-card-inner">
+          <div class="subj-icon-wrap">💹</div>
+          <div class="subj-info">
+            <div class="subj-title">الاقتصاد</div>
+            <div class="subj-desc">من قانون العرض والطلب إلى أسرار هيمنة الدولار — فهم الاقتصاد هو فهم العالم</div>
+            <div class="subj-pills">
+              <span class="spill">٦ مراحل</span>
+              <span class="spill">+ المحاور المتقدمة</span>
+              <span class="spill">هيمنة أمريكا</span>
+            </div>
+          </div>
+          <div class="subj-arrow">◀</div>
+        </div>
+      </div>
+
+      <div class="subj-card po-card" onclick="open_subj('po')">
+        <div class="subj-card-inner">
+          <div class="subj-icon-wrap">🏛️</div>
+          <div class="subj-info">
+            <div class="subj-title">السياسة</div>
+            <div class="subj-desc">أشكال الحكم والأيديولوجيات والعلاقات الدولية — كيف يُدار العالم خلف الكواليس</div>
+            <div class="subj-pills">
+              <span class="spill">٦ مراحل</span>
+              <span class="spill">١٠٠+ مصطلح</span>
+              <span class="spill">تحليل احترافي</span>
+            </div>
+          </div>
+          <div class="subj-arrow">◀</div>
+        </div>
+      </div>
+
+      <div class="subj-card co-card" onclick="open_subj('co')">
+        <div class="subj-card-inner">
+          <div class="subj-icon-wrap">💻</div>
+          <div class="subj-info">
+            <div class="subj-title">الحاسوب</div>
+            <div class="subj-desc">من الهارد والسوفت إلى الشبكات والفرمتة — فك شفرة الجهاز من الصفر للاحتراف</div>
+            <div class="subj-pills">
+              <span class="spill">٥ مراحل</span>
+              <span class="spill">دليل الفرمتة</span>
+              <span class="spill">الذكاء الاصطناعي</span>
+            </div>
+          </div>
+          <div class="subj-arrow">◀</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ░░░ ECONOMICS ░░░ -->
+<div id="sc-ec" class="sc">
+  <div class="subj-header">
+    <div class="back-row">
+      <button class="bk" onclick="go_home()">◄</button>
+      <div>
+        <div class="sh-num" style="color:var(--ec)">ECONOMICS · الاقتصاد</div>
+        <div class="sh-title" style="color:var(--ec2)">💹 منهج الاقتصاد الكامل</div>
+        <div class="sh-sub">من الندرة إلى هيمنة الدولار</div>
+      </div>
+    </div>
+  </div>
+  <div class="chaps ec" id="ec-chaps"></div>
+</div>
+
+<!-- ░░░ POLITICS ░░░ -->
+<div id="sc-po" class="sc">
+  <div class="subj-header">
+    <div class="back-row">
+      <button class="bk" onclick="go_home()">◄</button>
+      <div>
+        <div class="sh-num" style="color:var(--po)">POLITICS · السياسة</div>
+        <div class="sh-title" style="color:var(--po2)">🏛️ منهج السياسة الكامل</div>
+        <div class="sh-sub">الحكم والأيديولوجيا والعلاقات الدولية</div>
+      </div>
+    </div>
+  </div>
+  <div class="chaps po" id="po-chaps"></div>
+</div>
+
+<!-- ░░░ COMPUTER ░░░ -->
+<div id="sc-co" class="sc">
+  <div class="subj-header">
+    <div class="back-row">
+      <button class="bk" onclick="go_home()">◄</button>
+      <div>
+        <div class="sh-num" style="color:var(--co)">COMPUTER · الحاسوب</div>
+        <div class="sh-title" style="color:var(--co2)">💻 منهج الحاسوب الكامل</div>
+        <div class="sh-sub">من الهارد إلى الذكاء الاصطناعي</div>
+      </div>
+    </div>
+  </div>
+  <div class="chaps co" id="co-chaps"></div>
+</div>
+
+<!-- ░░░ CHAPTER DETAIL ░░░ -->
+<div id="sc-det" class="sc">
+  <div class="det-header">
+    <button class="det-bk" id="det-bk">◄</button>
+    <div class="det-h-info">
+      <div class="det-label" id="det-label"></div>
+      <div class="det-title" id="det-title"></div>
+    </div>
+  </div>
+  <div class="illus" id="det-illus"></div>
+  <div class="det-content" id="det-content"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nv on" id="nv-home" onclick="go_home()"><span class="ni">🏠</span><span class="nl">الرئيسية</span></button>
+  <button class="nv ec" id="nv-ec"   onclick="open_subj('ec')"><span class="ni">💹</span><span class="nl">اقتصاد</span></button>
+  <button class="nv po" id="nv-po"   onclick="open_subj('po')"><span class="ni">🏛️</span><span class="nl">سياسة</span></button>
+  <button class="nv co" id="nv-co"   onclick="open_subj('co')"><span class="ni">💻</span><span class="nl">حاسوب</span></button>
+</nav>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════
+
+const SUBJECTS = {
+
+// ─────────────────── ECONOMICS ───────────────────
+ec:{
+  color:'var(--ec)', color2:'var(--ec2)', bg:'var(--ecbg)', br:'var(--ecbr)',
+  chapters:[
+    {
+      icon:'📊', title:'المشكلة الاقتصادية والعرض والطلب', sub:'المحرك الأساسي للسوق',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#060e0a">
+        <defs><linearGradient id="eg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#34d399"/></linearGradient></defs>
+        <!-- Grid -->
+        <line x1="50" y1="20" x2="50" y2="155" stroke="#1a2a1a" stroke-width="1"/>
+        <line x1="50" y1="155" x2="320" y2="155" stroke="#1a2a1a" stroke-width="1"/>
+        <!-- Grid lines -->
+        <line x1="50" y1="60" x2="320" y2="60" stroke="#0e1e0e" stroke-width="1"/>
+        <line x1="50" y1="100" x2="320" y2="100" stroke="#0e1e0e" stroke-width="1"/>
+        <line x1="130" y1="20" x2="130" y2="155" stroke="#0e1e0e" stroke-width="1"/>
+        <line x1="210" y1="20" x2="210" y2="155" stroke="#0e1e0e" stroke-width="1"/>
+        <line x1="290" y1="20" x2="290" y2="155" stroke="#0e1e0e" stroke-width="1"/>
+        <!-- Demand curve (down-sloping) -->
+        <path d="M60 30 Q180 90 310 150" stroke="#10b981" stroke-width="2.5" fill="none"/>
+        <!-- Supply curve (up-sloping) -->
+        <path d="M60 148 Q180 90 310 30" stroke="#34d399" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>
+        <!-- Equilibrium point -->
+        <circle cx="185" cy="90" r="8" fill="#10b981" opacity=".3"/>
+        <circle cx="185" cy="90" r="4" fill="#10b981"/>
+        <line x1="185" y1="90" x2="185" y2="155" stroke="#10b981" stroke-width="1" stroke-dasharray="3 2" opacity=".5"/>
+        <line x1="50" y1="90" x2="185" y2="90" stroke="#10b981" stroke-width="1" stroke-dasharray="3 2" opacity=".5"/>
+        <!-- Labels -->
+        <text x="290" y="45" font-size="11" fill="#10b981" font-family="Tajawal">طلب</text>
+        <text x="290" y="145" font-size="11" fill="#34d399" font-family="Tajawal">عرض</text>
+        <text x="170" y="82" font-size="10" fill="#10b981" font-family="Tajawal">توازن</text>
+        <text x="52" y="170" font-size="10" fill="#2a4a2a" font-family="Tajawal">السعر ↑ عندما الطلب يرتفع</text>
+        <!-- Axis labels -->
+        <text x="34" y="30" font-size="10" fill="#2a4a2a" font-family="Tajawal">↑ سعر</text>
+        <text x="310" y="168" font-size="10" fill="#2a4a2a" font-family="Tajawal">كمية ←</text>
+      </svg>`,
+      blocks:[
+        {ico:'🌍',c:'#10b981',t:'مشكلة الندرة',txt:'العالم عنده موارد محدودة (فلوس، وقت، نفط، معادن)، لكن البشر عندهم رغبات لا تنتهي. الاقتصاد هو العلم الذي يعلمك كيف توزع الموارد القليلة لتشبع أكبر قدر من الرغبات.',},
+        {ico:'📈',c:'#34d399',t:'قانون الطلب والعرض',list:[
+          {n:'↑',t:'<strong>الطلب:</strong> كلما زادت رغبة الناس بشيء، زاد سعره (علاقة طردية)'},
+          {n:'↓',t:'<strong>العرض:</strong> كلما توفر الشيء بكثرة، قل سعره (علاقة عكسية)'},
+          {n:'⚖',t:'<strong>نقطة التوازن:</strong> السعر الذي يتفق عليه البائع والمشتري وتفرغ بيه البضاعة من السوق'},
+        ]},
+      ]
+    },
+    {
+      icon:'🔬', title:'الاقتصاد الجزئي والكلي', sub:'مستويان لفهم السوق',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#060e0a">
+        <!-- Left: Micro - person & shop -->
+        <circle cx="90" cy="55" r="22" fill="#0a1a10" stroke="#10b981" stroke-width="1.5"/>
+        <text x="78" y="60" font-size="22" font-family="serif">👤</text>
+        <rect x="55" y="95" width="70" height="50" rx="8" fill="#0a1a10" stroke="#10b981" stroke-width="1.2"/>
+        <text x="66" y="125" font-size="11" fill="#10b981" font-family="Tajawal">قرار فرد</text>
+        <text x="64" y="140" font-size="10" fill="#1a3a1a" font-family="Tajawal">Microeconomics</text>
+        <rect x="62" y="78" width="56" height="1" fill="#10b981" opacity=".5"/>
+        <!-- Divider -->
+        <line x1="180" y1="15" x2="180" y2="165" stroke="#1a2a1a" stroke-width="1" stroke-dasharray="4 3"/>
+        <!-- Right: Macro - globe & graph -->
+        <circle cx="270" cy="55" r="22" fill="#0a1a10" stroke="#34d399" stroke-width="1.5"/>
+        <text x="258" y="62" font-size="22">🌐</text>
+        <rect x="235" y="95" width="70" height="50" rx="8" fill="#0a1a10" stroke="#34d399" stroke-width="1.2"/>
+        <text x="240" y="120" font-size="11" fill="#34d399" font-family="Tajawal">اقتصاد دولة</text>
+        <text x="238" y="135" font-size="10" fill="#1a3a1a" font-family="Tajawal">Macroeconomics</text>
+        <path d="M245 148 L255 138 L265 142 L275 130 L285 133 L295 122" stroke="#34d399" stroke-width="1.5" fill="none"/>
+        <!-- Labels at top -->
+        <text x="56" y="22" font-size="12" fill="#10b981" font-family="Tajawal" font-weight="bold">جزئي (Micro)</text>
+        <text x="200" y="22" font-size="12" fill="#34d399" font-family="Tajawal" font-weight="bold">كلي (Macro)</text>
+      </svg>`,
+      blocks:[
+        {ico:'🔍',c:'#10b981',t:'الاقتصاد الجزئي (Microeconomics)',txt:'يدرس قراراتك أنت كفرد، أو قرار شركة واحدة. مثلاً: لماذا اخترت هذا المنتج دون غيره؟ كيف تُحدد الشركة سعر منتجها؟'},
+        {ico:'🌐',c:'#34d399',t:'الاقتصاد الكلي (Macroeconomics)',txt:'يدرس الدولة كاملة — التضخم، البطالة، سعر صرف العملة، والناتج المحلي الإجمالي (GDP). هذا اللي تسمعه في الأخبار الاقتصادية.',},
+        {ico:'💡',c:'#10b981',t:'القاعدة الذهبية',tip:{color:'#10b981',bg:'rgba(16,185,129,.07)',br:'rgba(16,185,129,.2)',txt:'المحترف يربط المستويين معاً — قرارك الفردي (جزئي) يتأثر بالتضخم والبطالة (كلي). لا تفصل بينهما.'}},
+      ]
+    },
+    {
+      icon:'💸', title:'التضخم والادخار والاستثمار', sub:'ليش الأسعار تصعد وكيف تحمي مالك',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#060e0a">
+        <!-- Money bag shrinking -->
+        <circle cx="80" cy="80" r="45" fill="#0a1a10" stroke="#10b981" stroke-width="1.5" opacity=".7"/>
+        <text x="58" y="88" font-size="36">💰</text>
+        <text x="65" y="115" font-size="11" fill="#10b981" font-family="Tajawal">قبل ٥ سنوات</text>
+        <!-- Arrow showing inflation -->
+        <path d="M135 80 L225 80" stroke="#e05060" stroke-width="2" marker-end="url(#rarr)"/>
+        <defs><marker id="rarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#e05060"/></marker></defs>
+        <text x="148" y="72" font-size="12" fill="#e05060" font-family="Tajawal">تضخم</text>
+        <text x="145" y="88" font-size="10" fill="#e05060" font-family="Tajawal">↑ الأسعار</text>
+        <!-- Smaller bag on right -->
+        <circle cx="280" cy="80" r="32" fill="#0a1a10" stroke="#e05060" stroke-width="1.5" opacity=".7"/>
+        <text x="262" y="88" font-size="26">💰</text>
+        <text x="257" y="118" font-size="11" fill="#e05060" font-family="Tajawal">قيمة أقل</text>
+        <!-- Bars at bottom showing investment vs saving -->
+        <rect x="40" y="140" width="30" height="28" rx="4" fill="#1a3a1a" stroke="#10b981" stroke-width="1"/>
+        <text x="44" y="157" font-size="10" fill="#10b981" font-family="Tajawal">ادخار</text>
+        <rect x="80" y="128" width="30" height="40" rx="4" fill="#10b981" opacity=".6"/>
+        <text x="83" y="157" font-size="10" fill="#10b981" font-family="Tajawal">استثمار</text>
+        <text x="38" y="178" font-size="10" fill="#1a3a1a" font-family="Tajawal">الاستثمار يتغلب على التضخم</text>
+      </svg>`,
+      blocks:[
+        {ico:'📉',c:'#e05060',t:'التضخم — لماذا الأسعار ترتفع؟',txt:'التضخم هو زيادة عامة ومستمرة في الأسعار. الـ ٢٥ ألف دينار قبل ٥ سنوات كانت تجيب أكثر مما تجيبه اليوم.',list:[
+          {n:'١',t:'<strong>زيادة الطلب:</strong> الناس عندهم أموال كثيرة ويشترون بضاعة قليلة'},
+          {n:'٢',t:'<strong>زيادة تكاليف الإنتاج:</strong> صعود سعر الوقود أو الدولار'},
+        ]},
+        {ico:'🏦',c:'#10b981',t:'الادخار vs الاستثمار',table:{
+          heads:['','الادخار','الاستثمار'],
+          rows:[
+            ['ما هو؟','وضع الفلوس بالبنك بدون تحريك','تشغيل الفلوس في ذهب أو عقار أو أسهم'],
+            ['مع الزمن','قيمتها تقل بسبب التضخم','تنمو وتسبق التضخم'],
+            ['المخاطرة','صفر مخاطرة','مخاطرة محسوبة'],
+          ]}
+        },
+        {ico:'⚡',c:'#34d399',t:'قاعدة احترافية',tip:{color:'#34d399',bg:'rgba(52,211,153,.07)',br:'rgba(52,211,153,.2)',txt:'<strong>قاعدة 50/30/20:</strong> ٥٠٪ للاحتياجات الأساسية · ٣٠٪ للرغبات · ٢٠٪ للادخار والاستثمار'}},
+      ]
+    },
+    {
+      icon:'🔄', title:'الدورة الاقتصادية والنظم', sub:'المد والجزر وصراع الأفكار',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#060e0a">
+        <!-- Wave cycle -->
+        <path d="M30 120 Q90 30 150 90 Q210 150 270 60 Q300 20 330 50" stroke="#10b981" stroke-width="2.5" fill="none"/>
+        <!-- Phase labels -->
+        <circle cx="90" cy="55" r="16" fill="#0a2a10" stroke="#10b981" stroke-width="1"/>
+        <text x="82" y="60" font-size="10" fill="#10b981" font-family="Tajawal">انتعاش</text>
+        <circle cx="210" cy="145" r="16" fill="#1a0a0a" stroke="#e05060" stroke-width="1"/>
+        <text x="202" y="150" font-size="10" fill="#e05060" font-family="Tajawal">ركود</text>
+        <circle cx="270" cy="65" r="16" fill="#0a2a10" stroke="#10b981" stroke-width="1"/>
+        <text x="262" y="70" font-size="10" fill="#10b981" font-family="Tajawal">انتعاش</text>
+        <!-- Buy/sell markers -->
+        <text x="185" y="168" font-size="11" fill="#e05060" font-family="Tajawal">← اشتري هنا</text>
+        <text x="60" y="40" font-size="11" fill="#10b981" font-family="Tajawal">بيع هنا →</text>
+        <!-- Arrow at end -->
+        <path d="M320 50 L340 50" stroke="#10b981" stroke-width="1.5"/>
+        <text x="300" y="20" font-size="11" fill="#1a3a1a" font-family="Tajawal">الزمن →</text>
+      </svg>`,
+      blocks:[
+        {ico:'🌊',c:'#10b981',t:'الدورة الاقتصادية',list:[
+          {n:'🟢',t:'<strong>الانتعاش (Boom):</strong> الكل يشتغل، الرواتب زينة، السوق ماشي'},
+          {n:'🔴',t:'<strong>الركود (Recession):</strong> الناس تقلل شراء، الشركات تسرّح، البطالة ترتفع'},
+          {n:'⭐',t:'<strong>نصيحة المحترف:</strong> اشترِ وقت الركود (أسعار رخيصة) وابيع وقت الانتعاش (أسعار غالية)'},
+        ]},
+        {ico:'⚔️',c:'#d97706',t:'صراع النظم الاقتصادية الثلاثة',table:{
+          heads:['النظام','الفلسفة','مثال'],
+          rows:[
+            ['رأسمالي 🗽','ملكية خاصة، سوق حر، منافسة','أمريكا'],
+            ['اشتراكي ☭','الدولة تملك وتوزع، لا منافسة','كوبا السابقة'],
+            ['مختلط 🌍','مزيج بين القطاعين','العراق وأغلب الدول'],
+          ]}
+        },
+      ]
+    },
+    {
+      icon:'🌐', title:'الناتج المحلي والسياسة النقدية', sub:'GDP والبنك المركزي وسلاح الفائدة',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#060e0a">
+        <!-- GDP bar chart -->
+        <rect x="40" y="130" width="28" height="30" rx="4" fill="#10b981" opacity=".5"/>
+        <rect x="78" y="110" width="28" height="50" rx="4" fill="#10b981" opacity=".6"/>
+        <rect x="116" y="85" width="28" height="75" rx="4" fill="#10b981" opacity=".7"/>
+        <rect x="154" y="65" width="28" height="95" rx="4" fill="#10b981" opacity=".85"/>
+        <rect x="192" y="50" width="28" height="110" rx="4" fill="#10b981"/>
+        <!-- Labels -->
+        <text x="38" y="175" font-size="9" fill="#1a3a1a" font-family="Tajawal">٢٠٢٠</text>
+        <text x="76" y="175" font-size="9" fill="#1a3a1a" font-family="Tajawal">٢٠٢١</text>
+        <text x="114" y="175" font-size="9" fill="#1a3a1a" font-family="Tajawal">٢٠٢٢</text>
+        <text x="152" y="175" font-size="9" fill="#1a3a1a" font-family="Tajawal">٢٠٢٣</text>
+        <text x="190" y="175" font-size="9" fill="#10b981" font-family="Tajawal">٢٠٢٤</text>
+        <text x="188" y="42" font-size="10" fill="#10b981" font-family="Tajawal">GDP ↑</text>
+        <!-- Interest rate seesaw on right -->
+        <line x1="270" y1="90" x2="350" y2="90" stroke="#1a3a1a" stroke-width="1"/>
+        <line x1="310" y1="60" x2="310" y2="90" stroke="#d97706" stroke-width="2"/>
+        <!-- Plates -->
+        <rect x="260" y="75" width="40" height="15" rx="4" fill="#1a1500" stroke="#d97706" stroke-width="1"/>
+        <text x="266" y="87" font-size="9" fill="#d97706" font-family="Tajawal">فائدة↑</text>
+        <rect x="310" y="85" width="40" height="15" rx="4" fill="#1a1500" stroke="#e05060" stroke-width="1"/>
+        <text x="314" y="97" font-size="9" fill="#e05060" font-family="Tajawal">تضخم↓</text>
+        <text x="262" y="55" font-size="10" fill="#1a3a1a" font-family="Tajawal">البنك المركزي</text>
+      </svg>`,
+      blocks:[
+        {ico:'📊',c:'#10b981',t:'الناتج المحلي الإجمالي (GDP)',list:[
+          {n:'🔷',t:'<strong>ما هو؟</strong> القيمة النقدية لكل السلع والخدمات التي أنتجتها الدولة خلال سنة'},
+          {n:'📈',t:'<strong>GDP صاعد</strong> = أكو شغل واستثمار وحركة في السوق'},
+          {n:'📉',t:'<strong>GDP نازل</strong> = ندخل مرحلة الركود الاقتصادي'},
+        ]},
+        {ico:'🏦',c:'#d97706',t:'السياسة النقدية — سلاح البنك المركزي',list:[
+          {n:'↑',t:'<strong>رفع سعر الفائدة:</strong> يسحب السيولة من الناس ويوقف التضخم، لكن يبطئ الاستثمار'},
+          {n:'↓',t:'<strong>تخفيض سعر الفائدة:</strong> يشجع القروض والمشاريع، لكن يمكن يسبب تضخم'},
+          {n:'🖨',t:'<strong>طباعة العملة:</strong> إذا زادت عن كمية البضاعة المنتجة تنخفض قيمة العملة فوراً'},
+        ]},
+        {ico:'⚖',c:'#10b981',t:'السياسة المالية — سلاح وزارة المالية',txt:'أدواتها: الضرائب والإنفاق الحكومي. إذا أرادت الدولة تحريك السوق، زادت الإنفاق (تعيينات، مشاريع بنى تحتية).'},
+      ]
+    },
+    {
+      icon:'👑', title:'هيمنة الدولار وأسرار القوة الأمريكية', sub:'٤ ركائز خلّت أمريكا تحكم العالم',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#060e0a">
+        <!-- 4 pillars -->
+        <rect x="30" y="60" width="60" height="90" rx="6" fill="#0a1a10" stroke="#10b981" stroke-width="1.2"/>
+        <rect x="105" y="45" width="60" height="105" rx="6" fill="#0a1a10" stroke="#10b981" stroke-width="1.4"/>
+        <rect x="180" y="30" width="60" height="120" rx="6" fill="#0a1a10" stroke="#10b981" stroke-width="1.6"/>
+        <rect x="255" y="15" width="60" height="135" rx="6" fill="#0a1a10" stroke="#34d399" stroke-width="2"/>
+        <!-- Labels inside -->
+        <text x="47" y="120" font-size="10" fill="#10b981" font-family="Tajawal" transform="rotate(-90,60,105)">اقتصادي</text>
+        <text x="122" y="110" font-size="10" fill="#10b981" font-family="Tajawal" transform="rotate(-90,135,95)">عسكري</text>
+        <text x="195" y="100" font-size="10" fill="#10b981" font-family="Tajawal" transform="rotate(-90,210,80)">تكنولوجي</text>
+        <text x="270" y="90" font-size="10" fill="#34d399" font-family="Tajawal" transform="rotate(-90,285,65)">ناعم</text>
+        <!-- Emoji on top of each -->
+        <text x="47" y="68" font-size="16">💵</text>
+        <text x="122" y="53" font-size="16">🚢</text>
+        <text x="197" y="38" font-size="16">💻</text>
+        <text x="270" y="22" font-size="16">🎬</text>
+        <!-- Base platform -->
+        <rect x="20" y="150" width="310" height="12" rx="4" fill="#10b981" opacity=".3"/>
+        <text x="115" y="162" font-size="11" fill="#10b981" font-family="Tajawal">هيمنة الدولار على العالم</text>
+      </svg>`,
+      blocks:[
+        {ico:'💵',c:'#10b981',t:'الركيزة الأولى: اتفاقية بريتون وودز ١٩٤٤',txt:'قبل نهاية الحرب العالمية الثانية، جمعت أمريكا دول العالم وقالت: «خلّوا الدولار العملة العالمية وأنا أتعهد بتغطيته بالذهب». النتيجة: العالم كله صار يحتاج دولار للتجارة.',list:[
+          {n:'💥',t:'<strong>الضربة القاضية ١٩٧١:</strong> أمريكا فصلت الدولار عن الذهب (صدمة نيكسون)، وصار الدولار «ورق» مدعوم بقوة أمريكا فقط — والعالم ما قدر يتركه'},
+        ]},
+        {ico:'⚓',c:'#3b82f6',t:'الركيزة الثانية: القوة العسكرية',list:[
+          {n:'🛸',t:'+٨٠٠ قاعدة عسكرية خارج حدودها — في كل قارة'},
+          {n:'🚢',t:'١١ حاملة طائرات عملاقة = مدن عسكرية متنقلة'},
+          {n:'💰',t:'ميزانية دفاع تساوي ميزانية ١٠ دول مجتمعة'},
+        ]},
+        {ico:'💻',c:'#34d399',t:'الركيزة الثالثة: السيطرة التكنولوجية',list:[
+          {n:'🌐',t:'الإنترنت: اختراع عسكري أمريكي (ARPANET)'},
+          {n:'📱',t:'Google, Apple, Meta, Microsoft — كلها أمريكية، وبياناتك فيها'},
+          {n:'🧠',t:'«شفط» أذكى علماء العالم بالجنسية والإمكانيات'},
+        ]},
+        {ico:'🎬',c:'#d97706',t:'الركيزة الرابعة: القوة الناعمة (الأخطر)',txt:'أمريكا خلّت العالم يحلم بـ «الحلم الأمريكي» — الأفلام، الموسيقى، الجينز، ماكدونالدز. إذا أحببت ثقافة أحد، السيطرة السياسية عليك تصبح أسهل بكثير.'},
+        {ico:'🛢',c:'#10b981',t:'القفل والمفتاح: البترودولار',tip:{color:'#10b981',bg:'rgba(16,185,129,.07)',br:'rgba(16,185,129,.2)',txt:'في السبعينات اتفقت أمريكا مع أوبك: <strong>النفط لا يُباع إلا بالدولار.</strong> أي دولة تريد طاقة = تحتاج دولار = تبيع سلعها وتجمع دولار. هكذا صار الدولار «دم الاقتصاد العالمي».'}},
+      ]
+    },
+    {
+      icon:'📈', title:'الأسواق المالية والاقتصاد الرقمي', sub:'البورصة والعملات المشفرة والمستقبل',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#060e0a">
+        <!-- Candlestick chart -->
+        <line x1="60" y1="80" x2="60" y2="140" stroke="#10b981" stroke-width="1"/>
+        <rect x="55" y="95" width="10" height="30" fill="#10b981"/>
+        <line x1="90" y1="60" x2="90" y2="130" stroke="#e05060" stroke-width="1"/>
+        <rect x="85" y="75" width="10" height="35" fill="#e05060"/>
+        <line x1="120" y1="50" x2="120" y2="110" stroke="#10b981" stroke-width="1"/>
+        <rect x="115" y="62" width="10" height="30" fill="#10b981"/>
+        <line x1="150" y1="40" x2="150" y2="100" stroke="#10b981" stroke-width="1"/>
+        <rect x="145" y="52" width="10" height="28" fill="#10b981"/>
+        <line x1="180" y1="55" x2="180" y2="115" stroke="#e05060" stroke-width="1"/>
+        <rect x="175" y="68" width="10" height="32" fill="#e05060"/>
+        <!-- Bitcoin icon -->
+        <circle cx="280" cy="75" r="35" fill="#0a1500" stroke="#d97706" stroke-width="1.5"/>
+        <text x="264" y="83" font-size="26">₿</text>
+        <text x="258" y="122" font-size="11" fill="#d97706" font-family="Tajawal">Bitcoin / USDT</text>
+        <!-- Blockchain chain -->
+        <rect x="240" y="140" width="30" height="18" rx="4" fill="#0a1a10" stroke="#10b981" stroke-width="1"/>
+        <line x1="270" y1="149" x2="280" y2="149" stroke="#10b981" stroke-width="1"/>
+        <rect x="280" y="140" width="30" height="18" rx="4" fill="#0a1a10" stroke="#10b981" stroke-width="1"/>
+        <line x1="310" y1="149" x2="320" y2="149" stroke="#10b981" stroke-width="1"/>
+        <rect x="320" y="140" width="30" height="18" rx="4" fill="#0a1a10" stroke="#10b981" stroke-width="1"/>
+        <text x="242" y="155" font-size="8" fill="#10b981">Block</text>
+        <text x="282" y="155" font-size="8" fill="#10b981">Block</text>
+        <text x="322" y="155" font-size="8" fill="#10b981">Block</text>
+        <text x="55" y="170" font-size="10" fill="#1a3a1a" font-family="Tajawal">الأسهم والسندات</text>
+      </svg>`,
+      blocks:[
+        {ico:'📊',c:'#10b981',t:'الأسواق المالية',table:{
+          heads:['الأداة','ما هي؟','المخاطرة'],
+          rows:[
+            ['الأسهم 📈','حصة في ملكية شركة','متوسطة - عالية'],
+            ['السندات 📄','قرض للدولة/شركة مقابل فائدة ثابتة','منخفضة'],
+            ['المشتقات 🔄','عقود مرتبطة بأصول مستقبلية','عالية جداً'],
+          ]}
+        },
+        {ico:'₿',c:'#d97706',t:'الاقتصاد الرقمي والعملات المشفرة',list:[
+          {n:'⛓',t:'<strong>البلوكشين:</strong> سجل رقمي لا يمكن تزويره — الأساس الذي بُني عليه البيتكوين'},
+          {n:'💲',t:'<strong>Stablecoins (USDT):</strong> قيمتها مربوطة بالدولار — للتحويل السريع والهروب من تقلبات العملة المحلية'},
+          {n:'🚗',t:'<strong>الاقتصاد التشاركي:</strong> تطبيقات التوصيل والنقل — اقتصاد منصات لا مصانع'},
+        ]},
+      ]
+    },
+  ]
+},
+
+// ─────────────────── POLITICS ───────────────────
+po:{
+  color:'var(--po)', color2:'var(--po2)', bg:'var(--pobg)', br:'var(--pobr)',
+  chapters:[
+    {
+      icon:'👑', title:'أشكال الحكم', sub:'من يدير الدفة؟',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#0e0800">
+        <!-- Crown at top -->
+        <polygon points="180,15 200,45 220,25 210,60 150,60 140,25 160,45" fill="#1a1000" stroke="#d97706" stroke-width="1.5"/>
+        <circle cx="180" cy="15" r="5" fill="#d97706"/>
+        <circle cx="220" cy="25" r="4" fill="#d97706" opacity=".7"/>
+        <circle cx="140" cy="25" r="4" fill="#d97706" opacity=".7"/>
+        <!-- 4 system boxes -->
+        <rect x="20" y="75" width="70" height="50" rx="8" fill="#1a1000" stroke="#d97706" stroke-width="1"/>
+        <text x="35" y="100" font-size="11" fill="#d97706" font-family="Tajawal">رئاسي</text>
+        <text x="28" y="115" font-size="9" fill="#5a4a00" font-family="Tajawal">أمريكا 🗽</text>
+        <rect x="100" y="75" width="70" height="50" rx="8" fill="#1a1000" stroke="#f59e0b" stroke-width="1"/>
+        <text x="112" y="100" font-size="11" fill="#f59e0b" font-family="Tajawal">برلماني</text>
+        <text x="108" y="115" font-size="9" fill="#5a4a00" font-family="Tajawal">العراق 🇮🇶</text>
+        <rect x="180" y="75" width="70" height="50" rx="8" fill="#1a1000" stroke="#d97706" stroke-width="1"/>
+        <text x="195" y="100" font-size="11" fill="#d97706" font-family="Tajawal">ملكي</text>
+        <text x="185" y="115" font-size="9" fill="#5a4a00" font-family="Tajawal">بريطانيا 👑</text>
+        <rect x="260" y="75" width="70" height="50" rx="8" fill="#1a1000" stroke="#e05060" stroke-width="1"/>
+        <text x="268" y="100" font-size="11" fill="#e05060" font-family="Tajawal">دكتاتوري</text>
+        <text x="272" y="115" font-size="9" fill="#5a0000" font-family="Tajawal">شمولي ✗</text>
+        <!-- Lines from crown to boxes -->
+        <line x1="180" y1="60" x2="55" y2="75" stroke="#d97706" stroke-width="1" opacity=".4"/>
+        <line x1="180" y1="60" x2="135" y2="75" stroke="#d97706" stroke-width="1" opacity=".4"/>
+        <line x1="180" y1="60" x2="215" y2="75" stroke="#d97706" stroke-width="1" opacity=".4"/>
+        <line x1="180" y1="60" x2="295" y2="75" stroke="#d97706" stroke-width="1" opacity=".4"/>
+        <!-- 3 powers at bottom -->
+        <rect x="60" y="142" width="70" height="22" rx="6" fill="#1a1500" stroke="#d97706" stroke-width="1"/>
+        <text x="70" y="157" font-size="11" fill="#d97706" font-family="Tajawal">تشريعية</text>
+        <rect x="145" y="142" width="70" height="22" rx="6" fill="#1a1500" stroke="#d97706" stroke-width="1"/>
+        <text x="158" y="157" font-size="11" fill="#d97706" font-family="Tajawal">تنفيذية</text>
+        <rect x="230" y="142" width="70" height="22" rx="6" fill="#1a1500" stroke="#d97706" stroke-width="1"/>
+        <text x="246" y="157" font-size="11" fill="#d97706" font-family="Tajawal">قضائية</text>
+      </svg>`,
+      blocks:[
+        {ico:'🏛',c:'#d97706',t:'أشكال الحكم الأربعة',table:{
+          heads:['النظام','من يحكم؟','مثال'],
+          rows:[
+            ['رئاسي 🗽','الرئيس = رئيس الدولة والحكومة','أمريكا'],
+            ['برلماني 🏛','رئيس الوزراء (يختاره البرلمان) — الرئيس تشريفي','العراق، بريطانيا'],
+            ['شمولي/دكتاتوري ☭','السلطة لشخص أو حزب واحد — لا معارضة','كوريا الشمالية'],
+            ['ملكي 👑','وراثي: مطلق (يقرر كل شيء) أو دستوري (يملك ولا يحكم)','السعودية / إسبانيا'],
+          ]}
+        },
+        {ico:'⚖',c:'#f59e0b',t:'الفصل بين السلطات',list:[
+          {n:'📜',t:'<strong>التشريعية (البرلمان):</strong> تسنّ القوانين'},
+          {n:'🏛',t:'<strong>التنفيذية (الحكومة):</strong> تنفذ القوانين'},
+          {n:'⚖',t:'<strong>القضائية:</strong> تفض النزاعات وتُطبّق العدالة'},
+        ]},
+      ]
+    },
+    {
+      icon:'🧠', title:'الأيديولوجيات السياسية', sub:'النظارة التي يرى بها السياسيون العالم',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#0e0800">
+        <!-- Political spectrum line -->
+        <defs><linearGradient id="spec" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e05060"/>
+          <stop offset="50%" stop-color="#d97706"/>
+          <stop offset="100%" stop-color="#3b82f6"/>
+        </linearGradient></defs>
+        <rect x="30" y="85" width="300" height="8" rx="4" fill="url(#spec)" opacity=".7"/>
+        <!-- Markers -->
+        <line x1="30" y1="85" x2="30" y2="105" stroke="#e05060" stroke-width="2"/>
+        <text x="18" y="118" font-size="10" fill="#e05060" font-family="Tajawal">يسار</text>
+        <line x1="180" y1="85" x2="180" y2="105" stroke="#d97706" stroke-width="2"/>
+        <text x="166" y="118" font-size="10" fill="#d97706" font-family="Tajawal">وسط</text>
+        <line x1="330" y1="85" x2="330" y2="105" stroke="#3b82f6" stroke-width="2"/>
+        <text x="315" y="118" font-size="10" fill="#3b82f6" font-family="Tajawal">يمين</text>
+        <!-- Ideology bubbles -->
+        <ellipse cx="70" cy="50" rx="40" ry="22" fill="#1a0a0a" stroke="#e05060" stroke-width="1"/>
+        <text x="42" y="54" font-size="11" fill="#e05060" font-family="Tajawal">اشتراكية</text>
+        <line x1="70" y1="72" x2="70" y2="85" stroke="#e05060" stroke-width="1" stroke-dasharray="2 2"/>
+        <ellipse cx="180" cy="45" rx="40" ry="22" fill="#1a1000" stroke="#d97706" stroke-width="1"/>
+        <text x="156" y="49" font-size="11" fill="#d97706" font-family="Tajawal">ليبرالية</text>
+        <line x1="180" y1="67" x2="180" y2="85" stroke="#d97706" stroke-width="1" stroke-dasharray="2 2"/>
+        <ellipse cx="300" cy="50" rx="40" ry="22" fill="#0a0a1a" stroke="#3b82f6" stroke-width="1"/>
+        <text x="274" y="54" font-size="11" fill="#3b82f6" font-family="Tajawal">محافظة</text>
+        <line x1="300" y1="72" x2="300" y2="85" stroke="#3b82f6" stroke-width="1" stroke-dasharray="2 2"/>
+        <!-- Extremes -->
+        <text x="20" y="145" font-size="10" fill="#5a0000" font-family="Tajawal">شيوعية ◄</text>
+        <text x="290" y="145" font-size="10" fill="#00005a" font-family="Tajawal">► فاشية</text>
+        <text x="130" y="170" font-size="10" fill="#3a2a00" font-family="Tajawal">الطيف السياسي — من اليسار لليمين</text>
+      </svg>`,
+      blocks:[
+        {ico:'🌈',c:'#d97706',t:'أبرز الأيديولوجيات',table:{
+          heads:['الأيديولوجية','الفلسفة الأساسية'],
+          rows:[
+            ['الليبرالية','حرية الفرد والاقتصاد الحر — أولوية الحقوق الفردية'],
+            ['الاشتراكية','توزيع الثروة وتقليل الفوارق — الدولة تتدخل'],
+            ['المحافظة','التمسك بالتقاليد والدين واستقرار المجتمع'],
+            ['القومية','الولاء للأمة فوق كل شيء — حماية الهوية'],
+            ['الشعبوية','خطاب يخاطب عامة الناس ضد «النخبة»'],
+          ]}
+        },
+        {ico:'📐',c:'#f59e0b',t:'الطيف السياسي',list:[
+          {n:'🔴',t:'<strong>اليسار:</strong> تغيير، مساواة، حقوق العمال، الدولة تتدخل'},
+          {n:'🟡',t:'<strong>الوسط:</strong> التوفيق بين اليمين واليسار والبراغماتية'},
+          {n:'🔵',t:'<strong>اليمين:</strong> استقرار، تقاليد، سوق حر، تقليص دور الدولة'},
+        ]},
+      ]
+    },
+    {
+      icon:'🌍', title:'العلاقات الدولية', sub:'شطرنج الدول — الواقعية والمثالية',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#0e0800">
+        <!-- Chess board simplified -->
+        <rect x="30" y="20" width="140" height="140" rx="4" fill="#1a1000" stroke="#d97706" stroke-width="1"/>
+        <rect x="30" y="20" width="35" height="35" fill="#d97706" opacity=".15"/>
+        <rect x="100" y="20" width="35" height="35" fill="#d97706" opacity=".15"/>
+        <rect x="65" y="55" width="35" height="35" fill="#d97706" opacity=".15"/>
+        <rect x="135" y="55" width="35" height="35" fill="#d97706" opacity=".15"/>
+        <rect x="30" y="90" width="35" height="35" fill="#d97706" opacity=".15"/>
+        <rect x="100" y="90" width="35" height="35" fill="#d97706" opacity=".15"/>
+        <rect x="65" y="125" width="35" height="35" fill="#d97706" opacity=".15"/>
+        <rect x="135" y="125" width="35" height="35" fill="#d97706" opacity=".15"/>
+        <!-- Chess pieces -->
+        <text x="42" y="50" font-size="22">♚</text>
+        <text x="112" y="50" font-size="22" fill="#d97706">♛</text>
+        <!-- Right side: Soft vs Hard power -->
+        <rect x="200" y="25" width="145" height="55" rx="8" fill="#1a1000" stroke="#d97706" stroke-width="1"/>
+        <text x="215" y="45" font-size="12" fill="#d97706" font-family="Tajawal">🎬 قوة ناعمة</text>
+        <text x="212" y="62" font-size="10" fill="#5a4a00" font-family="Tajawal">ثقافة، فن، تكنولوجيا</text>
+        <rect x="200" y="95" width="145" height="55" rx="8" fill="#1a0a0a" stroke="#e05060" stroke-width="1"/>
+        <text x="215" y="115" font-size="12" fill="#e05060" font-family="Tajawal">💣 قوة صلبة</text>
+        <text x="212" y="132" font-size="10" fill="#5a0000" font-family="Tajawal">جيش، عقوبات اقتصادية</text>
+        <text x="205" y="170" font-size="10" fill="#3a2a00" font-family="Tajawal">الدول تستخدم كليهما بذكاء</text>
+      </svg>`,
+      blocks:[
+        {ico:'♟',c:'#d97706',t:'مدارس العلاقات الدولية',table:{
+          heads:['المدرسة','الفلسفة','الموقف'],
+          rows:[
+            ['الواقعية 🐺','العالم غابة — القوي يفرض رأيه. لا صداقة دائمية، فقط مصالح','المصلحة أولاً'],
+            ['المثالية 🕊','التعاون الدولي والقانون والمنظمات تحمي الضعيف','الأمم المتحدة'],
+            ['القوة الناعمة ✨','التأثير بالثقافة والقيم أخطر وأدوم من السلاح','أمريكا ودورها الثقافي'],
+          ]}
+        },
+        {ico:'🔑',c:'#f59e0b',t:'مفاتيح التحليل السياسي',list:[
+          {n:'❓',t:'<strong>Cui Bono؟</strong> «من المستفيد؟» — هذا السؤال يحل أعقد الألغاز'},
+          {n:'💰',t:'<strong>تابع الاقتصاد:</strong> السياسة خادم للاقتصاد. الحروب غالباً على موارد وطرق تجارة'},
+          {n:'📚',t:'<strong>افهم التاريخ:</strong> أغلب صراعات اليوم امتداد لصراعات قبل ١٠٠ سنة'},
+          {n:'🎭',t:'<strong>راقب الأفعال لا الأقوال:</strong> السياسيون يقولون ما يريدون، لكن أفعالهم تكشف نواياهم'},
+        ]},
+      ]
+    },
+    {
+      icon:'🏢', title:'المؤسسات الدولية وأدوات اللعبة', sub:'حكام العالم الخفيون',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#0e0800">
+        <!-- UN building -->
+        <rect x="120" y="50" width="120" height="110" rx="4" fill="#1a1000" stroke="#d97706" stroke-width="1.5"/>
+        <!-- Columns -->
+        <rect x="130" y="60" width="8" height="90" fill="#d97706" opacity=".3"/>
+        <rect x="150" y="60" width="8" height="90" fill="#d97706" opacity=".3"/>
+        <rect x="170" y="60" width="8" height="90" fill="#d97706" opacity=".3"/>
+        <rect x="190" y="60" width="8" height="90" fill="#d97706" opacity=".3"/>
+        <rect x="210" y="60" width="8" height="90" fill="#d97706" opacity=".3"/>
+        <rect x="230" y="60" width="8" height="90" fill="#d97706" opacity=".3"/>
+        <!-- UN logo -->
+        <circle cx="180" cy="30" r="18" fill="#1a1000" stroke="#d97706" stroke-width="1.5"/>
+        <text x="168" y="35" font-size="16">🌐</text>
+        <!-- 5 permanent members -->
+        <text x="10" y="25" font-size="12" fill="#d97706" font-family="Tajawal">دول الفيتو الخمس</text>
+        <text x="15" y="45" font-size="14">🇺🇸</text>
+        <text x="45" y="45" font-size="14">🇷🇺</text>
+        <text x="75" y="45" font-size="14">🇨🇳</text>
+        <text x="15" y="70" font-size="14">🇬🇧</text>
+        <text x="45" y="70" font-size="14">🇫🇷</text>
+        <line x1="90" y1="55" x2="120" y2="75" stroke="#d97706" stroke-width="1" stroke-dasharray="3 2" opacity=".5"/>
+        <!-- VETO label -->
+        <rect x="260" y="55" width="85" height="25" rx="8" fill="#1a0a0a" stroke="#e05060" stroke-width="1"/>
+        <text x="272" y="72" font-size="12" fill="#e05060" font-family="Tajawal">حق الفيتو</text>
+        <text x="260" y="100" font-size="10" fill="#5a0000" font-family="Tajawal">أي دولة تعترض =</text>
+        <text x="264" y="115" font-size="10" fill="#5a0000" font-family="Tajawal">القرار يوقف</text>
+      </svg>`,
+      blocks:[
+        {ico:'🌐',c:'#d97706',t:'المؤسسات الدولية الكبرى',list:[
+          {n:'⛔',t:'<strong>مجلس الأمن:</strong> ٥ دول بحق الفيتو — أمريكا، روسيا، الصين، بريطانيا، فرنسا. أي دولة تعترض = القرار يتوقف'},
+          {n:'🌍',t:'<strong>الأمم المتحدة:</strong> منصة للحوار، لكن بدون قوة تنفيذية ضد الدول الكبرى'},
+          {n:'🤝',t:'<strong>المنظمات الإقليمية:</strong> جامعة الدول العربية، الاتحاد الأوروبي، أوبك'},
+        ]},
+        {ico:'🎭',c:'#f59e0b',t:'أدوات اللعبة السياسية',list:[
+          {n:'🤝',t:'<strong>الدبلوماسية:</strong> فن التفاوض للوصول لحل بدون حرب — السفارات خط الدفاع الأول'},
+          {n:'🗺',t:'<strong>الجيوسياسية:</strong> تأثير الجغرافيا على السياسة. العراق موقعه يربط قارات وعنده نفط = دائماً في قلب الصراع'},
+          {n:'📺',t:'<strong>البروباغندا:</strong> استخدام الإعلام لتوجيه الرأي العام أو غسل الأدمغة'},
+        ]},
+      ]
+    },
+    {
+      icon:'📚', title:'موسوعة المصطلحات السياسية', sub:'١٠٠+ مصطلح مشروح',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#0e0800">
+        <!-- Book stack -->
+        <rect x="50" y="120" width="260" height="30" rx="6" fill="#1a1000" stroke="#d97706" stroke-width="1.5"/>
+        <rect x="65" y="95" width="230" height="30" rx="6" fill="#1a1000" stroke="#f59e0b" stroke-width="1.2"/>
+        <rect x="80" y="70" width="200" height="30" rx="6" fill="#1a1000" stroke="#d97706" stroke-width="1"/>
+        <rect x="95" y="45" width="170" height="30" rx="6" fill="#1a1000" stroke="#f59e0b" stroke-width="1"/>
+        <!-- Labels on spine -->
+        <text x="155" y="142" font-size="11" fill="#d97706" font-family="Tajawal">النزاعات والحروب</text>
+        <text x="148" y="117" font-size="11" fill="#f59e0b" font-family="Tajawal">العلاقات الدولية</text>
+        <text x="150" y="92" font-size="11" fill="#d97706" font-family="Tajawal">الأيديولوجيات</text>
+        <text x="152" y="67" font-size="11" fill="#f59e0b" font-family="Tajawal">أنظمة الحكم</text>
+        <!-- Count -->
+        <circle cx="180" cy="22" r="18" fill="#1a1000" stroke="#d97706" stroke-width="1.5"/>
+        <text x="163" y="26" font-size="11" fill="#d97706" font-family="Tajawal">١٠٠+</text>
+        <text x="80" y="170" font-size="11" fill="#3a2a00" font-family="Tajawal">موسوعة شاملة — من الديمقراطية للاستبداد</text>
+      </svg>`,
+      blocks:[
+        {ico:'🏛',c:'#d97706',t:'أنظمة الحكم (٢٠ مصطلح)',glos:[
+          {t:'الديمقراطية',d:'حكم الشعب لنفسه عبر الانتخابات'},
+          {t:'الأرستقراطية',d:'حكم الطبقة النخبية والنبلاء'},
+          {t:'الثيوقراطية',d:'حكم رجال الدين أو الاستناد للدين'},
+          {t:'الأوليغارشية',d:'حكم الأقلية المتنفذة (أصحاب الأموال)'},
+          {t:'التكنوقراطية',d:'حكم الخبراء والمتخصصين'},
+          {t:'الفيدرالية',d:'اتحاد ولايات مع حكومة مركزية'},
+          {t:'الشمولية',d:'سيطرة الدولة الكاملة على الفرد'},
+          {t:'الاستبداد',d:'انفراد شخص بالسلطة دون قيود'},
+          {t:'البيروقراطية',d:'الإجراءات الإدارية المعقدة بالدولة'},
+          {t:'السيادة',d:'سلطة الدولة على أراضيها دون تدخل'},
+        ]},
+        {ico:'🧠',c:'#f59e0b',t:'الأيديولوجيات (١٠ مختارة)',glos:[
+          {t:'الليبرالية',d:'الحرية الفردية والمساواة'},
+          {t:'العلمانية',d:'فصل الدين عن الدولة'},
+          {t:'الشيوعية',d:'إلغاء الملكية الخاصة وسيطرة العمال'},
+          {t:'الفاشية',d:'استبداد قومي يقدس الزعيم والقوة'},
+          {t:'الراديكالية',d:'تغيير جذري وسريع للنظام'},
+          {t:'البراغماتية',d:'الواقعية العملية — الغاية تبرر الوسيلة'},
+          {t:'الشعبوية',d:'خطاب يستهدف عواطف عامة الناس'},
+          {t:'الإمبريالية',d:'رغبة الدول الكبرى في السيطرة'},
+          {t:'الأممية',d:'التعاون بين شعوب العالم عابراً للحدود'},
+          {t:'الفوضوية',d:'المطالبة بإلغاء الحكومة نهائياً'},
+        ]},
+        {ico:'⚔',c:'#e05060',t:'النزاعات والحروب (١٠ مختارة)',glos:[
+          {t:'الانقلاب',d:'استيلاء غير قانوني على السلطة'},
+          {t:'الحرب الأهلية',d:'صراع مسلح بين أبناء الشعب الواحد'},
+          {t:'الإرهاب',d:'استخدام العنف لترهيب المدنيين'},
+          {t:'الإبادة الجماعية',d:'القتل المنظم لمجموعة عرقية أو دينية'},
+          {t:'الهدنة',d:'توقف مؤقت للقتال باتفاق الطرفين'},
+          {t:'الردع',d:'امتلاك قوة تمنع الخصم من التفكير بالهجوم'},
+          {t:'الدولة الفاشلة',d:'فقدان السيطرة على الأمن والخدمات'},
+          {t:'حرب العصابات',d:'هجمات خاطفة لمجموعات صغيرة ضد جيش نظامي'},
+          {t:'الطابور الخامس',d:'جماعة داخل الدولة تعمل لصالح العدو'},
+          {t:'الردع النووي',d:'امتلاك السلاح لمنع الخصم من الهجوم'},
+        ]},
+      ]
+    },
+  ]
+},
+
+// ─────────────────── COMPUTER ───────────────────
+co:{
+  color:'var(--co)', color2:'var(--co2)', bg:'var(--cobg)', br:'var(--cobr)',
+  chapters:[
+    {
+      icon:'🔧', title:'الهاردوير — جسد الحاسوب', sub:'اللوحة الأم والمعالج والرام والتخزين',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#04080e">
+        <!-- Motherboard -->
+        <rect x="30" y="20" width="300" height="145" rx="8" fill="#061018" stroke="#3b82f6" stroke-width="1.5"/>
+        <!-- CPU slot -->
+        <rect x="120" y="50" width="80" height="80" rx="4" fill="#071220" stroke="#60a5fa" stroke-width="1.5"/>
+        <rect x="130" y="60" width="60" height="60" rx="3" fill="#3b82f6" opacity=".15"/>
+        <text x="140" y="93" font-size="11" fill="#60a5fa" font-family="Tajawal">CPU</text>
+        <text x="133" y="107" font-size="9" fill="#1a3a5a" font-family="Tajawal">Intel/AMD</text>
+        <!-- RAM slots -->
+        <rect x="215" y="40" width="20" height="80" rx="3" fill="#071220" stroke="#3b82f6" stroke-width="1"/>
+        <rect x="240" y="40" width="20" height="80" rx="3" fill="#071220" stroke="#3b82f6" stroke-width="1" opacity=".7"/>
+        <text x="218" y="135" font-size="9" fill="#3b82f6" font-family="Tajawal">RAM</text>
+        <!-- SSD/HDD -->
+        <rect x="45" y="45" width="60" height="35" rx="4" fill="#071220" stroke="#60a5fa" stroke-width="1"/>
+        <text x="55" y="65" font-size="11" fill="#60a5fa" font-family="Tajawal">SSD ⚡</text>
+        <!-- GPU slot -->
+        <rect x="45" y="100" width="60" height="28" rx="4" fill="#071220" stroke="#3b82f6" stroke-width="1" opacity=".8"/>
+        <text x="55" y="118" font-size="10" fill="#3b82f6" font-family="Tajawal">GPU 🎮</text>
+        <!-- Connections -->
+        <line x1="105" y1="62" x2="120" y2="72" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 2" opacity=".5"/>
+        <line x1="200" y1="90" x2="215" y2="85" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 2" opacity=".5"/>
+        <line x1="105" y1="114" x2="120" y2="114" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 2" opacity=".5"/>
+        <!-- Label -->
+        <text x="90" y="165" font-size="10" fill="#1a3a5a" font-family="Tajawal">اللوحة الأم (Motherboard) — الجهاز العصبي</text>
+      </svg>`,
+      blocks:[
+        {ico:'🧠',c:'#3b82f6',t:'المعالج (CPU)',list:[
+          {n:'⚙',t:'<strong>الأنوية (Cores):</strong> عمال داخل العقل. كلما زادوا، زادت القدرة على تشغيل برامج متعددة'},
+          {n:'📡',t:'<strong>التردد (GHz):</strong> سرعة معالجة كل نواة. أعلى = أسرع'},
+          {n:'🏗',t:'<strong>المعمارية (الجيل):</strong> الجيل الأحدث دائماً أذكى وأبرد وأوفر في الطاقة'},
+        ]},
+        {ico:'📋',c:'#60a5fa',t:'الذاكرة العشوائية (RAM)',txt:'هي «المكتب» الذي يشتغل عليه المعالج. RAM قليل = اختناق لأن المكتب ضيق.',list:[
+          {n:'4GB',t:'أدنى حد — الويندوز وحده يستهلكه'},
+          {n:'8GB',t:'مناسب للاستخدام الخفيف'},
+          {n:'16GB',t:'<strong>المعيار الذهبي</strong> للعمل المريح — مونتاج وتعدد مهام'},
+          {n:'32GB+',t:'للبرمجة والتصميم ثلاثي الأبعاد والخوادم'},
+        ]},
+        {ico:'💾',c:'#3b82f6',t:'وحدات التخزين',table:{
+          heads:['النوع','السرعة','الموثوقية','الاستخدام'],
+          rows:[
+            ['HDD 💿','بطيء (~100MB/s)','يتلف من الصدمات','تخزين كبير رخيص'],
+            ['SSD ⚡','سريع جداً (~500MB/s+)','أكثر متانة','النظام والبرامج'],
+            ['NVMe 🚀','الأسرع (~3500MB/s)','ممتاز','احترافي وألعاب'],
+          ]}
+        },
+      ]
+    },
+    {
+      icon:'💿', title:'السوفتوير — روح الحاسوب', sub:'BIOS والويندوز والتعريفات',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#04080e">
+        <!-- Layered software stack -->
+        <rect x="60" y="140" width="240" height="28" rx="6" fill="#071220" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="138" y="158" font-size="12" fill="#3b82f6" font-family="Tajawal">BIOS/UEFI (الأساس)</text>
+        <rect x="75" y="108" width="210" height="28" rx="6" fill="#071220" stroke="#60a5fa" stroke-width="1.2"/>
+        <text x="125" y="126" font-size="12" fill="#60a5fa" font-family="Tajawal">نظام التشغيل (Windows)</text>
+        <rect x="90" y="76" width="180" height="28" rx="6" fill="#071220" stroke="#93c5fd" stroke-width="1"/>
+        <text x="130" y="94" font-size="12" fill="#93c5fd" font-family="Tajawal">التعريفات (Drivers)</text>
+        <rect x="105" y="44" width="150" height="28" rx="6" fill="#071220" stroke="#bfdbfe" stroke-width="1"/>
+        <text x="140" y="62" font-size="12" fill="#bfdbfe" font-family="Tajawal">البرامج (Apps)</text>
+        <rect x="120" y="14" width="120" height="26" rx="6" fill="#1a3a5a" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="147" y="31" font-size="11" fill="#60a5fa" font-family="Tajawal">أنت المستخدم 👤</text>
+        <!-- Boot arrow -->
+        <path d="M310 154 C330 154 340 90 310 90" stroke="#3b82f6" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+        <text x="312" y="122" font-size="10" fill="#3b82f6" font-family="Tajawal">Boot</text>
+      </svg>`,
+      blocks:[
+        {ico:'⚡',c:'#3b82f6',t:'ترتيب تشغيل الحاسوب',flow:['BIOS يفحص القطع','يختار قرص الإقلاع','يحمّل الويندوز','Drivers تتفعّل','البرامج تعمل']},
+        {ico:'🔌',c:'#60a5fa',t:'BIOS/UEFI',txt:'أول برنامج يشتغل لما تضغط زر الباور. يفحص الـ RAM والـ CPU ويُسلّم الإدارة للويندوز. من هنا تختار «Boot» لتنصيب الويندوز من فلاشة.'},
+        {ico:'🪟',c:'#3b82f6',t:'نظام التشغيل',txt:'Windows, Linux, macOS — هو «المترجم» الذي يحوّل ضغطة زر الماوس إلى أوامر برمجية يفهمها المعالج.',},
+        {ico:'🎯',c:'#60a5fa',t:'التعريفات (Drivers)',txt:'«كتالوج الاستخدام» — الويندوز يحتاج تعريفاً لكل قطعة حتى يعرف كيف يشغّلها بأقصى قدرتها. بدون تعريف الشاشة الألوان لن تكون صحيحة وبدون تعريف الصوت لن تسمع شيئاً.',},
+      ]
+    },
+    {
+      icon:'🌐', title:'الشبكات والإنترنت', sub:'IP وDNS وHTTPS وكيف وصلت لهنا',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#04080e">
+        <!-- Network diagram -->
+        <!-- Router center -->
+        <circle cx="180" cy="90" r="25" fill="#071220" stroke="#3b82f6" stroke-width="2"/>
+        <text x="165" y="95" font-size="12" fill="#3b82f6" font-family="Tajawal">Router</text>
+        <!-- Devices -->
+        <rect x="20" y="25" width="50" height="35" rx="5" fill="#071220" stroke="#60a5fa" stroke-width="1"/>
+        <text x="32" y="47" font-size="10" fill="#60a5fa">💻 PC</text>
+        <rect x="20" y="120" width="50" height="35" rx="5" fill="#071220" stroke="#60a5fa" stroke-width="1"/>
+        <text x="27" y="142" font-size="10" fill="#60a5fa">📱 Phone</text>
+        <rect x="290" y="25" width="50" height="35" rx="5" fill="#071220" stroke="#60a5fa" stroke-width="1"/>
+        <text x="297" y="42" font-size="9" fill="#60a5fa">🌐 Server</text>
+        <text x="293" y="54" font-size="9" fill="#1a3a5a">google.com</text>
+        <rect x="290" y="120" width="50" height="35" rx="5" fill="#071220" stroke="#60a5fa" stroke-width="1"/>
+        <text x="297" y="142" font-size="10" fill="#60a5fa">📡 Cloud</text>
+        <!-- Lines -->
+        <line x1="70" y1="42" x2="155" y2="82" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="70" y1="137" x2="155" y2="100" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="205" y1="78" x2="290" y2="42" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="205" y1="102" x2="290" y2="130" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4 3"/>
+        <!-- DNS flow -->
+        <rect x="100" y="155" width="160" height="18" rx="5" fill="#071220" stroke="#60a5fa" stroke-width="1"/>
+        <text x="113" y="168" font-size="10" fill="#60a5fa" font-family="Tajawal">DNS: google.com → 142.250.x.x</text>
+      </svg>`,
+      blocks:[
+        {ico:'🏠',c:'#3b82f6',t:'المفاهيم الأساسية',list:[
+          {n:'IP',t:'<strong>IP Address:</strong> «عنوان البيت» لحاسوبك على الشبكة. بدونه العالم لا يعرف وين يرسل البيانات'},
+          {n:'DNS',t:'<strong>DNS:</strong> «دفتر الهاتف» — يحوّل google.com إلى أرقام (IP) يفهمها الراوتر'},
+          {n:'HTTP',t:'<strong>HTTP/HTTPS:</strong> لغة نقل صفحات الويب. الـ S تعني Secure — بياناتك مشفرة'},
+        ]},
+        {ico:'🔒',c:'#60a5fa',t:'الأمن الرقمي',list:[
+          {n:'🛡',t:'<strong>Firewall:</strong> جدار يراقب البيانات ويحجب ما يراه خطراً'},
+          {n:'🦠',t:'<strong>Malware:</strong> برامج خبيثة تسرق بياناتك أو تعدّن العملات وأنت لا تعلم'},
+          {n:'☁',t:'<strong>Backup:</strong> نسخة احتياطية خارج الحاسوب — Google Drive أو هارد خارجي'},
+        ]},
+      ]
+    },
+    {
+      icon:'🔄', title:'الفرمتة الاحترافية', sub:'تنصيب الويندوز من الصفر — دليل كامل',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#04080e">
+        <!-- Steps flow -->
+        <rect x="15" y="60" width="55" height="55" rx="8" fill="#071220" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="28" y="85" font-size="18">💾</text>
+        <text x="20" y="102" font-size="9" fill="#3b82f6" font-family="Tajawal">Backup</text>
+        <text x="22" y="114" font-size="8" fill="#1a3a5a" font-family="Tajawal">الأهم!</text>
+        <path d="M70 87 L85 87" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#bl)"/>
+        <defs><marker id="bl" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#3b82f6"/></marker></defs>
+        <rect x="85" y="60" width="55" height="55" rx="8" fill="#071220" stroke="#3b82f6" stroke-width="1.2"/>
+        <text x="98" y="85" font-size="18">🔌</text>
+        <text x="91" y="102" font-size="9" fill="#3b82f6" font-family="Tajawal">Rufus</text>
+        <text x="90" y="114" font-size="8" fill="#1a3a5a" font-family="Tajawal">ISO على فلاشة</text>
+        <path d="M140 87 L155 87" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#bl)"/>
+        <rect x="155" y="60" width="55" height="55" rx="8" fill="#071220" stroke="#3b82f6" stroke-width="1.2"/>
+        <text x="168" y="85" font-size="18">⚙️</text>
+        <text x="162" y="102" font-size="9" fill="#3b82f6" font-family="Tajawal">BIOS</text>
+        <text x="160" y="114" font-size="8" fill="#1a3a5a" font-family="Tajawal">F12 Boot Menu</text>
+        <path d="M210 87 L225 87" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#bl)"/>
+        <rect x="225" y="60" width="55" height="55" rx="8" fill="#071220" stroke="#3b82f6" stroke-width="1.2"/>
+        <text x="235" y="85" font-size="18">🗂</text>
+        <text x="228" y="102" font-size="9" fill="#3b82f6" font-family="Tajawal">Partitions</text>
+        <text x="232" y="114" font-size="8" fill="#1a3a5a" font-family="Tajawal">C + D</text>
+        <path d="M280 87 L295 87" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#bl)"/>
+        <rect x="295" y="60" width="55" height="55" rx="8" fill="#071220" stroke="#60a5fa" stroke-width="1.8"/>
+        <text x="308" y="85" font-size="18">🪟</text>
+        <text x="301" y="102" font-size="9" fill="#60a5fa" font-family="Tajawal">Windows</text>
+        <text x="302" y="114" font-size="8" fill="#1a3a5a" font-family="Tajawal">جاهز! ✓</text>
+        <!-- Progress numbers -->
+        <text x="33" y="130" font-size="10" fill="#1a3a5a" font-family="Tajawal">①</text>
+        <text x="103" y="130" font-size="10" fill="#1a3a5a" font-family="Tajawal">②</text>
+        <text x="173" y="130" font-size="10" fill="#1a3a5a" font-family="Tajawal">③</text>
+        <text x="243" y="130" font-size="10" fill="#1a3a5a" font-family="Tajawal">④</text>
+        <text x="313" y="130" font-size="10" fill="#60a5fa" font-family="Tajawal">⑤</text>
+        <text x="100" y="170" font-size="10" fill="#1a3a5a" font-family="Tajawal">خطوات الفرمتة الاحترافية — الترتيب مهم!</text>
+      </svg>`,
+      blocks:[
+        {ico:'💾',c:'#3b82f6',t:'① التحضير — النسخ الاحتياطي',txt:'انقل كل ملفاتك المهمة لهارد خارجي أو فلاشة. <strong>الفرمتة تمسح كل شيء في قرص C بدون رجعة!</strong>',},
+        {ico:'🔌',c:'#60a5fa',t:'② تحضير الفلاشة السحرية (Bootable USB)',list:[
+          {n:'أ',t:'فلاشة ٨ جيجا على الأقل'},
+          {n:'ب',t:'برنامج <strong>Rufus</strong> أو أداة مايكروسوفت الرسمية لحرق ISO'},
+          {n:'ج',t:'<strong>GPT</strong> للحاسبات الحديثة (UEFI) · <strong>MBR</strong> للقديمة (BIOS)'},
+        ]},
+        {ico:'⚙',c:'#3b82f6',t:'③ الدخول للـ BIOS',list:[
+          {n:'١',t:'أطفئ الحاسبة وحط الفلاشة'},
+          {n:'٢',t:'شغّلها واضغط باستمرار على زر البوت: <strong>F12 (Dell)</strong> · F9 (HP) · F2 (Lenovo)'},
+          {n:'٣',t:'اختر اسم الفلاشة واضغط Enter'},
+        ]},
+        {ico:'🗂',c:'#60a5fa',t:'④ هندسة الهارد (Partitioning)',list:[
+          {n:'🗑',t:'<strong>مسح القديم:</strong> احذف كل Partitions القديمة حتى تظهر Unallocated Space'},
+          {n:'C:',t:'<strong>قرص النظام:</strong> أعطه على الأقل ١٠٠ جيجا — البرامج والتحديثات تأخذ مساحة'},
+          {n:'D:',t:'<strong>قرص البيانات:</strong> المساحة المتبقية — إذا ضرب الويندوز وفرمتت C، ملفاتك هنا تبقى بأمان'},
+        ]},
+        {ico:'🏆',c:'#3b82f6',t:'أسرار المحترفين',list:[
+          {n:'📁',t:'دائماً استخدم تنسيق <strong>NTFS</strong> — يدعم الملفات الكبيرة والأمان'},
+          {n:'⚡',t:'لا تُشغّل Defragment على الـ SSD أبداً — يقصر عمره'},
+          {n:'🚀',t:'نظام <strong>GPT + UEFI</strong> للحاسبات الحديثة = إقلاع أسرع + دعم هاردات أكبر من ٢ تيرا'},
+        ]},
+      ]
+    },
+    {
+      icon:'🤖', title:'الذكاء الاصطناعي والمستقبل', sub:'NPU والبلوكشين ومستقبل الحوسبة',
+      svg:`<svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#04080e">
+        <!-- Neural network -->
+        <!-- Input layer -->
+        <circle cx="50" cy="50" r="12" fill="#071220" stroke="#3b82f6" stroke-width="1.5"/>
+        <circle cx="50" cy="90" r="12" fill="#071220" stroke="#3b82f6" stroke-width="1.5"/>
+        <circle cx="50" cy="130" r="12" fill="#071220" stroke="#3b82f6" stroke-width="1.5"/>
+        <!-- Hidden layer 1 -->
+        <circle cx="140" cy="40" r="12" fill="#071220" stroke="#60a5fa" stroke-width="1.5"/>
+        <circle cx="140" cy="75" r="12" fill="#071220" stroke="#60a5fa" stroke-width="1.5"/>
+        <circle cx="140" cy="110" r="12" fill="#071220" stroke="#60a5fa" stroke-width="1.5"/>
+        <circle cx="140" cy="145" r="12" fill="#071220" stroke="#60a5fa" stroke-width="1.5"/>
+        <!-- Hidden layer 2 -->
+        <circle cx="220" cy="55" r="12" fill="#071220" stroke="#93c5fd" stroke-width="1.5"/>
+        <circle cx="220" cy="90" r="12" fill="#071220" stroke="#93c5fd" stroke-width="1.5"/>
+        <circle cx="220" cy="125" r="12" fill="#071220" stroke="#93c5fd" stroke-width="1.5"/>
+        <!-- Output -->
+        <circle cx="300" cy="75" r="16" fill="#1a2a5a" stroke="#60a5fa" stroke-width="2"/>
+        <circle cx="300" cy="115" r="16" fill="#1a2a5a" stroke="#60a5fa" stroke-width="2"/>
+        <text x="290" y="79" font-size="9" fill="#60a5fa">AI</text>
+        <text x="289" y="119" font-size="9" fill="#60a5fa">NPU</text>
+        <!-- Connections (sample) -->
+        <line x1="62" y1="55" x2="128" y2="45" stroke="#3b82f6" stroke-width=".8" opacity=".4"/>
+        <line x1="62" y1="90" x2="128" y2="75" stroke="#3b82f6" stroke-width=".8" opacity=".4"/>
+        <line x1="62" y1="90" x2="128" y2="110" stroke="#3b82f6" stroke-width=".8" opacity=".4"/>
+        <line x1="62" y1="130" x2="128" y2="145" stroke="#3b82f6" stroke-width=".8" opacity=".4"/>
+        <line x1="152" y1="50" x2="208" y2="60" stroke="#60a5fa" stroke-width=".8" opacity=".4"/>
+        <line x1="152" y1="80" x2="208" y2="90" stroke="#60a5fa" stroke-width=".8" opacity=".4"/>
+        <line x1="152" y1="110" x2="208" y2="120" stroke="#60a5fa" stroke-width=".8" opacity=".4"/>
+        <line x1="152" y1="145" x2="208" y2="125" stroke="#60a5fa" stroke-width=".8" opacity=".4"/>
+        <line x1="232" y1="60" x2="284" y2="80" stroke="#93c5fd" stroke-width=".8" opacity=".4"/>
+        <line x1="232" y1="90" x2="284" y2="90" stroke="#93c5fd" stroke-width=".8" opacity=".4"/>
+        <line x1="232" y1="125" x2="284" y2="115" stroke="#93c5fd" stroke-width=".8" opacity=".4"/>
+        <text x="80" y="172" font-size="10" fill="#1a3a5a" font-family="Tajawal">شبكة عصبية اصطناعية — أساس الذكاء الاصطناعي</text>
+      </svg>`,
+      blocks:[
+        {ico:'🧠',c:'#3b82f6',t:'وحدة المعالجة العصبية (NPU)',txt:'المعالجات الحديثة صارت بها قطعة جديدة اسمها NPU مخصصة للذكاء الاصطناعي فقط — مثل Copilot في Windows 11 والكاميرا الذكية في الموبايل، حتى لا يتعب المعالج الرئيسي.',},
+        {ico:'🔮',c:'#60a5fa',t:'مستقبل الحوسبة',list:[
+          {n:'☁',t:'<strong>الحوسبة السحابية:</strong> المعالجة ستصبح على السيرفرات، وجهازك مجرد شاشة وإنترنت'},
+          {n:'⚛',t:'<strong>الحوسبة الكمية:</strong> حاسبات تستخدم ميكانيكا الكم — أسرع من كل حاسبات اليوم مجتمعة'},
+          {n:'🤖',t:'<strong>الذكاء الاصطناعي التوليدي:</strong> مثل GPT — يكتب ويرسم ويُصمّم ويُبرمج'},
+        ]},
+        {ico:'🛡',c:'#3b82f6',t:'الأمان في عصر الذكاء الاصطناعي',tip:{color:'#3b82f6',bg:'rgba(59,130,246,.07)',br:'rgba(59,130,246,.2)',txt:'الذكاء الاصطناعي يمكن استخدامه <strong>للخير والشر</strong> — Deepfake، هجمات إلكترونية مدعومة بالذكاء الاصطناعي، وكذلك الكشف عن الجرائم والأوبئة. أنت بحاجة للتمييز بين المحتوى الحقيقي والمزيف.'}},
+      ]
+    },
+  ]
+}
+
+}; // end SUBJECTS
+
+// ══════════════════════════════════════════════
+//  STATE & NAVIGATION
+// ══════════════════════════════════════════════
+let curSubj = null, curChapIdx = null;
+
+function show(id){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  document.getElementById('sc-'+id).classList.add('on');
+  window.scrollTo(0,0);
+}
+function set_nv(k){
+  document.querySelectorAll('.nv').forEach(n=>n.classList.remove('on'));
+  const m={home:'nv-home',ec:'nv-ec',po:'nv-po',co:'nv-co'};
+  if(m[k]) document.getElementById(m[k]).classList.add('on');
+}
+function go_home(){show('home');set_nv('home');}
+
+// ══════════════════════════════════════════════
+//  OPEN SUBJECT
+// ══════════════════════════════════════════════
+function open_subj(key){
+  curSubj = key;
+  const s = SUBJECTS[key];
+  const container = document.getElementById(key+'-chaps');
+  container.innerHTML = s.chapters.map((ch,i)=>`
+    <div class="chap" onclick="open_chap('${key}',${i})">
+      <div class="chap-num">${ch.icon}</div>
+      <div class="chap-info">
+        <div class="chap-title">${ch.title}</div>
+        <div class="chap-sub">${ch.sub}</div>
+      </div>
+      <div class="chap-arr">◀</div>
+    </div>`).join('');
+  show(key); set_nv(key);
+}
+
+// ══════════════════════════════════════════════
+//  OPEN CHAPTER
+// ══════════════════════════════════════════════
+function open_chap(key, idx){
+  curSubj = key; curChapIdx = idx;
+  const s = SUBJECTS[key];
+  const ch = s.chapters[idx];
+
+  document.getElementById('det-label').style.color = s.color;
+  document.getElementById('det-label').textContent = ch.icon + ' ' + (key==='ec'?'الاقتصاد':key==='po'?'السياسة':'الحاسوب') + ' · مرحلة '+(idx+1);
+  document.getElementById('det-title').textContent = ch.title;
+
+  document.getElementById('det-illus').innerHTML = ch.svg;
+
+  // back button goes to subject screen
+  document.getElementById('det-bk').onclick = ()=>open_subj(key);
+
+  // render blocks
+  document.getElementById('det-content').innerHTML = ch.blocks.map((b,i)=>{
+    let inner = `<div class="blk-head">
+      <div class="blk-ico" style="background:${b.c}22;color:${b.c}">${b.ico}</div>
+      <div class="blk-title">${b.t}</div>
+    </div>`;
+
+    if(b.txt) inner += `<div class="blk-text">${b.txt}</div>`;
+    if(b.list) inner += `<div class="row-list">${b.list.map(li=>`
+      <div class="rl">
+        <div class="rn" style="background:${b.c}18;color:${b.c}">${li.n}</div>
+        <div class="rt">${li.t}</div>
+      </div>`).join('')}</div>`;
+    if(b.pills) inner += `<div class="pills">${b.pills.map(p=>`<span class="pl" style="background:${b.c}12;border-color:${b.c}30;color:${b.c}">${p}</span>`).join('')}</div>`;
+    if(b.table) inner += render_table(b.table, b.c);
+    if(b.tip) inner += `<div class="tip" style="background:${b.tip.bg};border-color:${b.tip.br};color:#c8c8d8">
+      <strong style="color:${b.tip.color}">${b.t !== b.tip.txt ? '' : ''}</strong>${b.tip.txt}</div>`;
+    if(b.flow) inner += `<div class="flow">${b.flow.map((f,fi)=>
+      fi<b.flow.length-1
+        ? `<div class="flow-step" style="border-color:${b.c}30;color:${b.c}">${f}</div><div class="flow-arr">→</div>`
+        : `<div class="flow-step" style="border-color:${b.c}50;color:${b.c};background:${b.c}12">${f}</div>`
+    ).join('')}</div>`;
+    if(b.glos) inner += `<div class="glos">${b.glos.map(g=>`<div class="gitem"><div class="gt" style="color:${b.c}">${g.t}</div><div class="gd">${g.d}</div></div>`).join('')}</div>`;
+
+    return `<div class="blk" style="animation-delay:${i*.05}s">${inner}</div>`;
+  }).join('');
+
+  show('det');
+}
+
+function render_table(tbl, c){
+  return `<table class="tbl">
+    <thead><tr>${tbl.heads.map(h=>`<th style="color:${c};background:${c}0f">${h}</th>`).join('')}</tr></thead>
+    <tbody>${tbl.rows.map(r=>`<tr>${r.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>`;
+}
+</script>
+</body>
+</html>
